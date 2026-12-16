@@ -52,11 +52,8 @@ function Signup() {
       );
 
       if (response) {
-        console.log("signup response", response);
-        console.log(response.data.token);
         const token = response.data.token;
         sessionStorage.setItem("token", token);
-        console.log("JWT Token:", token);
         toast.success("SignUp Successfully");
         navigate("/");
       } else {
@@ -65,7 +62,6 @@ function Signup() {
       }
     } catch (error) {
       // Handle other errors (e.g., network issues)
-      console.log(error.response.data);
       toast.error(error.response.data.message);
     }
   };
@@ -83,26 +79,21 @@ function Signup() {
 
   const handleLoginSuccess = (credentialResponse) => {
     var decoded = jwtDecode(credentialResponse.credential);
-    console.log(decoded);
 
-    const isEmailVerified = decoded?.email_verified;
-    sessionStorage.setItem("email_verified", isEmailVerified);
-    localStorage.setItem("email_verified", isEmailVerified);
-    sessionStorage.setItem("user", JSON.stringify(decoded));
-    localStorage.setItem("isSignedIn", true);
-    
-
-    if (sessionStorage?.getItem("email_verified")) {
-      window.location.assign("/dashboard");
-      
-    } else {
-      console.error("email is not verified:", decoded);
+    if (decoded?.email_verified !== true) {
+      toast.error("Your Google email address is not verified");
+      return;
     }
+    sessionStorage.setItem("email_verified", "true");
+    localStorage.setItem("email_verified", "true");
+    sessionStorage.setItem("user", JSON.stringify(decoded));
+    localStorage.setItem("isSignedIn", "true");
+    window.location.assign("/dashboard");
   };
 
   useEffect(() => {
     const isEmailVerified = sessionStorage.getItem("email_verified");
-    if (isEmailVerified) {
+    if (isEmailVerified === "true") {
       navigate("/dashboard");
     }
   }, [navigate]);

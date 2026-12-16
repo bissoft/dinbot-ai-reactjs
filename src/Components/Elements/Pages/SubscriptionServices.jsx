@@ -53,7 +53,6 @@ const SubscriptionServices = () => {
       );
 
       if (response.status === 201) {
-        console.log("response", response);
         const newService = {
           id: response.data.data.id,
           name: response.data.data.name,
@@ -124,7 +123,6 @@ const SubscriptionServices = () => {
         },
       });
       if (response) {
-        console.log("response-->", response);
         setServices(response?.data?.data);
       } else {
         const errorData = response.data;

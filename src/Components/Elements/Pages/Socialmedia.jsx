@@ -20,19 +20,14 @@ function Socialmedia() {
   const handleShowModal = () => setShowModal(true);
 
   const handleBoostModal = () => setShowBoostModal(true);
-  console.log("open");
   const handleCloseBoostModal = () => setShowBoostModal(false);
 
   const handleSaveChanges = () => {
     handleCloseModal();
     handleCloseBoostModal();
   };
-  const componentClicked = (res) => {
-    console.log(res);
-  };
-  const responseFacebook = (response) => {
-    console.log(response);
-  };
+  // TODO: send the Facebook response to the backend. Never log it: it contains an access token.
+  const responseFacebook = () => {};
 
   return (
     <>
@@ -45,7 +40,6 @@ function Socialmedia() {
                 appId="3590160454634136"
                 autoLoad={true}
                 fields="name,email,picture"
-                onClick={componentClicked}
                 callback={responseFacebook}
                 buttonStyle={{
                   padding: "10px 24px",

@@ -178,7 +178,6 @@ const SubscriptionPackages = () => {
         },
       });
       if (response) {
-        console.log("services", response);
         setSubscription(response.data.data);
       } else {
         const errorData = response.data;

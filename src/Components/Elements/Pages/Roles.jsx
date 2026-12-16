@@ -108,7 +108,6 @@ function Roles() {
         }
       );
       if (response) {
-        console.log(response);
         const newRole = {
           id: response.data.data.id,
           name: response.data.data.name,

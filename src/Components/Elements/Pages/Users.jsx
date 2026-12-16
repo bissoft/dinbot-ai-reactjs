@@ -115,7 +115,6 @@ function Users() {
         }
       );
       if (response) {
-        console.log("i am from new user creater", response);
         const newUser = {
           id: response.data.data.id,
           name: response.data.data.name,
@@ -135,7 +134,6 @@ function Users() {
       }
     } catch (error) {
       // toast.error("An error occurred d/uring create permission");
-      console.log(error.response);
       toast.error(error.response.data.message);
     }
   };
@@ -163,7 +161,6 @@ function Users() {
       );
 
       if (response.status === 200) {
-        console.log("response", response);
         const newUser = {
           name: response.data?.data?.name,
           email: response.data?.data?.description,
